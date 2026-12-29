@@ -1,0 +1,172 @@
+https://www.notion.so/19b43af4ba6a8007a74efbcdfa359f86?v=19b43af4ba6a80d89fdc000c65f93e2d
+
+/start - welcome message
+/help - contact someone helpful
+/order - lets you order crêpes from wherever you want on campus
+/members - learn more about our members
+/events - find out about all the events we're hosting this week
+/arrest - lets people order the arrests of individuals (not allowed to arrest individuals during other L'ores events
+/leaderboard - displays top 10 people in the leaderboard
+/daily challenge - displays the daily challenge
+
+/cancel - lets me stop the ordering process (hidden)
+/enable - lets me start the ordering process again (hidden)
+/next_event - give next event
+
+/start - gives a list of commands
+Welcome to the L'ore and Order bot. (complete later)
+Hi! I'm the L'ore and Order bot. You can control me by sending these commands: (do we name the bot?)
+
+/order - allows users to order crêpes
+I hope you're excited to eat some crêpes!
+What is your name?
+Where would you like your crêpes delivered?
+What flavour would you like?
+How many would you like?
+Thank you for ordering crêpes! Your order will be delivered shortly.
+
+"Name" has requested "number" "type" crêpes to be delivered to "location" at time "time"
+
+/help
+- (obviously or you wouldn't be here). sending /help will result in the same message
+
+/members - gives list of members
+- ask for
+
+/events - gives a list of events
+- ask for
+
+/arrest - lets you arrest someone else (ask for name location and time)
+- kill arrest command
+
+/challenge a day
+
+change menu items? do with command?
+
+- confirm button
+- cancel / change button
+- allow user to pick crepe ordering stuff in any order (do a menu) to prevent sequence breaks
+
+outline for ordering command
+if user.txt == order command
+send order menu
+if button input == name
+send message "Please input your name" (we could get rid of name entirely and just use telegram name + username?
+user inputs name
+send user order message with parameters (get hashmap with the crepe object from user id)
+send order menu --> loop back and repeat for all parameters
+
+name / special request / location - takes user input
+item - sends item menu
+quantity - sends quantity menu (1-5)
+
+if button input == confirm
+send user order message and send yes/no menu to confirm
+if yes send message "your order has been successfully placed" & send admin order message to group chat
+if no then remove all parameters and remove id from hashmap
+
+order menu = name, item, quantity, location, special request, confirm
+
+
+RANDOM COMMENTED CODE THAT WILL NOT LEAVE ME ALONE PLEASE LEAVE ME ALONE I SWEAR TO GOD IF YOU KEEP RUNNING
+    // tutorial stuff - echo bot
+
+    /*
+    public void copyMessage(Long who, Integer msgId){
+        CopyMessage cm = CopyMessage.builder()
+                .fromChatId(who.toString())  //We copy from the user
+                .chatId(who.toString())      //And send it back to him
+                .messageId(msgId)            //Specifying what message
+                .build();
+        try {
+            execute(cm);
+        } catch (TelegramApiException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+
+    public void sendMenu(Long who, String txt, InlineKeyboardMarkup kb) {
+        SendMessage sm = SendMessage.builder()
+                .chatId(who.toString())
+                .parseMode("HTML")
+                .text(txt)
+                .replyMarkup(kb)
+                .build();
+
+        try {
+            execute(sm);
+        } catch (TelegramApiException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+     */
+    /*
+
+    // crepe placing logic part 1
+        else if (userState.containsKey(id)) {
+            switch (userState.get(id)) {
+                case "CHOOSING_CREPE":
+                    if (botmessages.getCrepeList().contains(txt)) {
+                        // Store the selected item
+                        userItems.put(id, txt);  // Store the crêpe type
+                        userState.put(id, "CHOOSING_QUANTITY"); // Update state BEFORE sending message
+                        sendText(id, botmessages.getChooseQuantity());
+                        sendQuantityMenu(id);
+                    } else {
+                        sendText(id, botmessages.getInvalidCrepeStringMessage());
+                    }
+                    break;
+
+                case "CHOOSING_QUANTITY":
+                    if (txt.matches("\\d+")) {  // Ensure input is a number
+                        int quantity = Integer.parseInt(txt);
+                        userOrders.put(id, quantity);
+                        userState.put(id, "CHOOSING_LOCATION"); // Update state BEFORE sending message
+                        sendText(id, botmessages.getConfirmQuantityMessage(quantity));
+                    } else {
+                        sendText(id, "Please enter a valid number.");
+                    }
+                    break;
+
+                case "CHOOSING_LOCATION":
+                    if (txt != null && !txt.trim().isEmpty()) {
+                        String location = txt.trim();
+                        System.out.println("✅ Location received: " + location);
+                        System.out.println("📌 Current user state: " + userState.get(id));
+
+                        // Retrieve stored order details
+                        String item = userItems.getOrDefault(id, "crêpes");
+                        int quantity = userOrders.getOrDefault(id, 0);
+
+                        // Debugging: Print retrieved values
+                        System.out.println("📝 Order Details -> Item: " + item + ", Quantity: " + quantity + ", Location: " + location);
+
+                        if (quantity > 0) {
+                            String adminOrderMessage = botmessages.getAdminOrderMessage(user.getFirstName(), item, quantity, location);
+                            String userOrderMessage = botmessages.getUserOrderMessage(item, quantity, location);
+
+                            System.out.println("📩 Sending user order message: " + userOrderMessage);
+                            System.out.println("📩 Sending admin order message: " + adminOrderMessage);
+
+                            // Send messages
+                            sendText(id, userOrderMessage);
+                            sendText(botmessages.getChatId(), adminOrderMessage);
+                        } else {
+                            sendText(id, "⚠️ Something went wrong with your order. Please try again using /order.");
+                            System.err.println("❌ Error: Quantity was 0 or missing for user " + id);
+                        }
+
+                        // Reset user state and stored data
+                        userState.remove(id);
+                        userOrders.remove(id);
+                        userItems.remove(id);
+                    } else {
+                        sendText(id, "❌ Please enter a valid location.");
+                    }
+                    break;
+
+            }
+        }
+        */
